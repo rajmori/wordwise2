@@ -23,7 +23,7 @@ Wise - Main JavaScript */
     setTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('theme', theme);
-      this.updateToggleIcon(theme);
+      this.updateToggleIcons(theme);
     },
 
     toggleTheme() {
@@ -32,21 +32,23 @@ Wise - Main JavaScript */
       this.setTheme(newTheme);
     },
 
-    updateToggleIcon(theme) {
-      const toggleBtn = document.querySelector('[data-theme-toggle]');
-      if (!toggleBtn) return;
-
-      const icon = toggleBtn.querySelector('svg use');
-      if (icon) {
-        icon.setAttribute('href', theme === 'dark' ? '#icon-sun' : '#icon-moon');
-      }
+    updateToggleIcons(theme) {
+      // Update all theme toggle buttons (desktop and mobile)
+      const toggleBtns = document.querySelectorAll('[data-theme-toggle]');
+      toggleBtns.forEach(toggleBtn => {
+        const icon = toggleBtn.querySelector('svg use');
+        if (icon) {
+          icon.setAttribute('href', theme === 'dark' ? '#icon-sun' : '#icon-moon');
+        }
+      });
     },
 
     attachListeners() {
-      const toggleBtn = document.querySelector('[data-theme-toggle]');
-      if (toggleBtn) {
+      // Attach listeners to all theme toggle buttons
+      const toggleBtns = document.querySelectorAll('[data-theme-toggle]');
+      toggleBtns.forEach(toggleBtn => {
         toggleBtn.addEventListener('click', () => this.toggleTheme());
-      }
+      });
     }
   };
 

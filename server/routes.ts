@@ -3,10 +3,12 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import express from "express";
 import path from "path";
+import { fileURLToPath } from "url";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve static HTML files from /static directory
-  const staticPath = path.resolve(import.meta.dirname, "..", "static");
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const staticPath = path.resolve(__dirname, "..", "static");
   
   // Serve static assets (CSS, JS, images, etc.)
   app.use(express.static(staticPath));
