@@ -35,7 +35,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <BookOpen className={`w-6 h-6 ${isScrolled ? 'text-primary' : 'text-white'}`} />
             <span className={`text-xl font-bold ${isScrolled ? 'text-foreground' : 'text-white'}`}>
-              VerbMastery
+              WordWise
             </span>
           </div>
 

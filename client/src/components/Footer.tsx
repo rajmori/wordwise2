@@ -8,7 +8,7 @@ export default function Footer() {
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <BookOpen className="w-6 h-6 text-primary" />
-              <span className="text-xl font-bold text-card-foreground">VerbMastery</span>
+              <span className="text-xl font-bold text-card-foreground">WordWise</span>
             </div>
             <p className="text-muted-foreground max-w-md">
               Empowering students and professionals to achieve English fluency through verb mastery for IELTS, TOEFL, and beyond.
@@ -63,7 +63,7 @@ export default function Footer() {
 
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2025 VerbMastery. All rights reserved.
+            © 2025 WordWise. All rights reserved.
           </p>
           <div className="flex gap-6">
             <button className="text-sm text-muted-foreground hover-elevate" data-testid="link-privacy">
