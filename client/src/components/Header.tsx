@@ -88,6 +88,16 @@ export default function Header() {
                 Blog
               </button>
             </Link>
+            <Link href="/contact">
+              <button 
+                className={`font-medium hover-elevate transition-colors ${
+                  isScrolled ? 'text-foreground' : 'text-white'
+                }`}
+                data-testid="link-contact"
+              >
+                Contact
+              </button>
+            </Link>
             <ThemeToggle variant={isScrolled ? 'default' : 'light'} />
           </nav>
 
@@ -137,6 +147,15 @@ export default function Header() {
                 data-testid="link-mobile-blog"
               >
                 Blog
+              </button>
+            </Link>
+            <Link href="/contact">
+              <button
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block w-full text-left py-2 text-foreground font-medium hover-elevate"
+                data-testid="link-mobile-contact"
+              >
+                Contact
               </button>
             </Link>
             <div className="pt-2">

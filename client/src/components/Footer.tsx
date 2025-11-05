@@ -1,4 +1,5 @@
 import { BookOpen, Mail, Twitter, Linkedin, Github } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Footer() {
   return (
@@ -19,19 +20,25 @@ export default function Footer() {
             <h3 className="font-semibold text-card-foreground mb-3">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <button className="text-muted-foreground hover-elevate" data-testid="link-footer-about">
-                  About Us
-                </button>
+                <Link href="/">
+                  <button className="text-muted-foreground hover-elevate" data-testid="link-footer-home">
+                    Home
+                  </button>
+                </Link>
               </li>
               <li>
-                <button className="text-muted-foreground hover-elevate" data-testid="link-footer-blog">
-                  Blog
-                </button>
+                <Link href="/blog">
+                  <button className="text-muted-foreground hover-elevate" data-testid="link-footer-blog">
+                    Blog
+                  </button>
+                </Link>
               </li>
               <li>
-                <button className="text-muted-foreground hover-elevate" data-testid="link-footer-resources">
-                  Resources
-                </button>
+                <Link href="/contact">
+                  <button className="text-muted-foreground hover-elevate" data-testid="link-footer-contact">
+                    Contact
+                  </button>
+                </Link>
               </li>
             </ul>
           </div>
