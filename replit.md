@@ -2,7 +2,16 @@
 
 ## Overview
 
-WordWise is an educational web application designed to help students and professionals master English verbs for IELTS, TOEFL preparation, and professional communication. The platform features interactive learning tools including a "Verb of the Day" feature, Quick Conjugator, blog with educational content, and contact form, all presented through a modern dark theme interface with teal/cyan accent colors.
+WordWise is a production-ready static website helping IELTS/TOEFL students and professionals master English verbs. Built with plain HTML, CSS, and JavaScript (no frameworks), the platform features interactive learning tools including a "Verb of the Day" feature, Quick Conjugator, educational blog, and contact form, all presented through a modern dark theme interface with teal/cyan accent colors.
+
+## Recent Changes (January 2025)
+
+**Major Architectural Update**: Converted from React SPA to static multi-page HTML site per user requirements.
+- Removed all React, Vue, and framework dependencies
+- Implemented plain HTML/CSS/JavaScript architecture
+- Maintained all interactive features (carousel, verb conjugator, form validation, etc.)
+- Preserved modern design system and accessibility features
+- Kept WCAG 2.2 AA compliance and SEO optimization
 
 ## User Preferences
 
@@ -10,31 +19,40 @@ Preferred communication style: Simple, everyday language.
 
 ## System Architecture
 
-### Frontend Architecture
+### Static Site Architecture
 
-**Framework & Build System**
-- React 18 with TypeScript for type-safe component development
-- Vite as the build tool and development server for fast HMR (Hot Module Replacement)
-- Wouter for lightweight client-side routing (instead of React Router)
-- Single-page application (SPA) architecture with component-based design
+**File Structure**
+```
+static/
+├── index.html          # Homepage with hero, carousel, playground, testimonials
+├── blog.html           # Blog listing with search/filter
+├── contact.html        # Contact form with validation
+├── posts/
+│   ├── post-1.html    # "10 Essential Verbs for IELTS Success"
+│   └── post-2.html    # "Mastering Phrasal Verbs"
+├── assets/
+│   ├── styles.css     # Complete design system and responsive layouts
+│   ├── main.js        # All interactive features (vanilla JS)
+│   ├── hero.png       # Hero background image
+│   └── favicon.svg    # Site favicon
+├── robots.txt         # Search engine crawling rules
+└── sitemap.xml        # SEO sitemap
+```
 
-**UI Component System**
-- Shadcn UI component library (New York style variant) for consistent, accessible components
-- Radix UI primitives for headless, accessible base components
-- Tailwind CSS for utility-first styling with custom theme configuration
-- Design system based on HSL color variables for easy light/dark mode theming
-- Typography: Inter/DM Sans for primary text, Spectral for accent quotes (Google Fonts)
+**Frontend Technologies**
+- Plain HTML5 with semantic markup for accessibility
+- Vanilla CSS3 with CSS custom properties (CSS variables) for theming
+- Vanilla JavaScript (ES6+) for all interactive features
+- No build tools, frameworks, or dependencies required
+- All code runs directly in the browser
 
-**State Management**
-- TanStack Query (React Query) for server state management and data fetching
-- Local React state for UI interactions
-- No global state management library (Redux/Zustand) - relies on React Query cache
-
-**Styling Approach**
-- Tailwind utility classes with custom design tokens
+**Design System**
 - CSS variables for theming (`--background`, `--foreground`, `--primary`, etc.)
-- Custom elevation system using `--elevate-1` and `--elevate-2` for hover/active states
-- Responsive design with mobile-first breakpoints (md:, lg:)
+- Teal/cyan primary color (HSL: 180 85% 45%) throughout
+- Dark mode support via `data-theme` attribute on `<html>` element
+- Custom elevation system using `--elevate-1` and `--elevate-2` for interactions
+- Responsive design with mobile-first breakpoints using media queries
+- Typography: System fonts for performance (fallback to sans-serif)
 
 ### Backend Architecture
 
