@@ -28,6 +28,27 @@ export default function BlogPost() {
   }, [post]);
 
   useEffect(() => {
+    if (post) {
+      document.title = `${post.title} | WordWise Blog`;
+      
+      const metaDescription = document.querySelector('meta[name="description"]');
+      if (metaDescription) {
+        metaDescription.setAttribute('content', post.excerpt);
+      }
+
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) {
+        ogTitle.setAttribute('content', `${post.title} | WordWise Blog`);
+      }
+
+      const ogDescription = document.querySelector('meta[property="og:description"]');
+      if (ogDescription) {
+        ogDescription.setAttribute('content', post.excerpt);
+      }
+    }
+  }, [post]);
+
+  useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 100;
       
@@ -80,6 +101,7 @@ export default function BlogPost() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Header />
       <div className="max-w-7xl mx-auto px-6 py-8">
         <Link href="/blog">
           <Button 
@@ -239,7 +261,7 @@ export default function BlogPost() {
           </article>
 
           <aside className="lg:col-span-1">
-            <div className="sticky top-24">
+            <div className="sticky top-24 z-40">
               <Card>
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-foreground mb-4">

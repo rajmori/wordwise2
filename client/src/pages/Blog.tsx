@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Link } from 'wouter';
 import { Search, Calendar, Clock, Tag } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -12,6 +12,15 @@ import Footer from '@/components/Footer';
 export default function Blog() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.title = 'Blog - Insights on English Mastery | WordWise';
+    
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Discover expert insights, tips, and strategies to master English communication and accelerate your career. Learn about verbs, IELTS, TOEFL, and professional development.');
+    }
+  }, []);
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
