@@ -102,7 +102,7 @@ export default function BlogPost() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <main className="max-w-7xl mx-auto px-6 py-8">
         <Link href="/blog">
           <Button 
             variant="ghost" 
@@ -291,7 +291,7 @@ export default function BlogPost() {
             </div>
           </aside>
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

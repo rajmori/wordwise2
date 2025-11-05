@@ -32,6 +32,7 @@ export default function Header() {
           ? 'bg-background/95 backdrop-blur-sm shadow-sm' 
           : 'bg-transparent'
       }`}
+      role="banner"
     >
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
@@ -44,7 +45,7 @@ export default function Header() {
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
             {isHomePage ? (
               <>
                 <button 
@@ -105,13 +106,15 @@ export default function Header() {
             className={`md:hidden ${isScrolled ? 'text-foreground' : 'text-white'}`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             data-testid="button-mobile-menu"
+            aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
         {isMobileMenuOpen && (
-          <nav className="md:hidden mt-4 pb-4 space-y-3 animate-in fade-in duration-200">
+          <nav className="md:hidden mt-4 pb-4 space-y-3 animate-in fade-in duration-200" aria-label="Mobile navigation">
             {isHomePage ? (
               <>
                 <button

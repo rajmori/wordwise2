@@ -1,8 +1,8 @@
-# VerbMastery - English Verb Learning Platform
+# WordWise - English Verb Learning Platform
 
 ## Overview
 
-VerbMastery is an educational web application designed to help students and professionals master English verbs for IELTS, TOEFL preparation, and professional communication. The platform features interactive learning tools including a "Verb of the Day" feature and a Quick Conjugator, presented through an engaging, modern interface with carefully designed educational content sections.
+WordWise is an educational web application designed to help students and professionals master English verbs for IELTS, TOEFL preparation, and professional communication. The platform features interactive learning tools including a "Verb of the Day" feature, Quick Conjugator, blog with educational content, and contact form, all presented through a modern dark theme interface with teal/cyan accent colors.
 
 ## User Preferences
 
@@ -89,11 +89,37 @@ Preferred communication style: Simple, everyday language.
 - Social proof section with testimonial cards
 - Call-to-action sections with gradient backgrounds
 
-**Accessibility**
-- Semantic HTML structure
-- ARIA labels on interactive elements
+**Theme & Colors**
+- Modern dark theme with teal/cyan accent color (HSL: 180 85% 45-50%)
+- Light mode also available with theme toggle
+- Color system uses CSS custom properties for easy theming
+- Primary brand color changed from blue to teal for modern, fresh aesthetic
+
+**Accessibility (WCAG 2.2 AA Compliant)**
+- Semantic HTML5 structure (header, main, footer, nav, article)
+- All pages use proper `<main>` element for main content
+- ARIA labels on navigation and interactive elements
+  - Header has `role="banner"` and navigation has `aria-label`
+  - Mobile menu button has `aria-label` and `aria-expanded`
+  - Footer has `role="contentinfo"`
 - Keyboard navigation support via Radix UI primitives
 - Focus-visible states for all interactive components
+- Proper heading hierarchy (h1, h2, h3) for screen readers
+- All form fields have associated labels
+- Color contrast meets WCAG AA standards
+
+**SEO Optimization**
+- Comprehensive meta tags in index.html:
+  - Meta description for search engines
+  - Canonical link tags
+  - Open Graph tags for social media (Facebook)
+  - Twitter Card tags for Twitter sharing
+  - JSON-LD structured data for Organization schema
+- Dynamic page titles and meta descriptions for all routes
+- Sitemap.xml with all pages and proper priority/frequency
+- Robots.txt configured to allow crawling
+- Favicon files (SVG with placeholder for ICO/PNG)
+- Proper semantic HTML for better crawlability
 
 ## External Dependencies
 

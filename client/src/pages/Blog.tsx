@@ -44,7 +44,7 @@ export default function Blog() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <div className="max-w-7xl mx-auto px-6 py-12">
+      <main className="max-w-7xl mx-auto px-6 py-12">
         <div className="mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             WordWise Blog
@@ -153,7 +153,7 @@ export default function Blog() {
             ))}
           </div>
         )}
-      </div>
+      </main>
       <Footer />
     </div>
   );

@@ -139,7 +139,7 @@ export default function Contact() {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <div className="max-w-4xl mx-auto px-6 py-16 md:py-20">
+      <main className="max-w-4xl mx-auto px-6 py-16 md:py-20">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             Get in Touch
@@ -365,7 +365,7 @@ export default function Contact() {
             </CardContent>
           </Card>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </div>
